@@ -198,7 +198,7 @@ def convert_feed(xml_text: str) -> str:
     parsed = minidom.parseString(rough)
     return parsed.toprettyxml(indent="  ", encoding="utf-8").decode("utf-8")
 
-def upload_via_ftp(local_path: str, config: dict):
+def upload_via_ftp(local_path: str, config: dict, remote_filename: str):
     host = config.get("host")
     user = config.get("user")
     password = config.get("password")
@@ -230,7 +230,7 @@ def upload_via_ftp(local_path: str, config: dict):
 
         # dosyayı yükle
         with open(local_path, 'rb') as f:
-            conn.storbinary(f'STOR {dst}', f)
+            conn.storbinary(f'STOR {remote_filename}', f)
     finally:
         try:
             conn.quit()
@@ -256,7 +256,7 @@ def main():
         
         # FTP'ye yükle
         try:
-            upload_via_ftp(temp_file, FTP_CONFIG)
+            upload_via_ftp(temp_file, FTP_CONFIG, dst)
             print(f"FTP yükleme başarılı: {FTP_CONFIG.get('host')}{FTP_CONFIG.get('remoteDir')}/{dst}")
         except Exception as e:
             print(f"FTP yükleme hata: {e}")
