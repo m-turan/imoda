@@ -230,8 +230,7 @@ def upload_via_ftp(local_path: str, config: dict):
 
         # dosyayı yükle
         with open(local_path, 'rb') as f:
-            remote_name = local_path.split('/')[-1].split('\\')[-1]
-            conn.storbinary(f'STOR {remote_name}', f)
+            conn.storbinary(f'STOR {dst}', f)
     finally:
         try:
             conn.quit()
