@@ -16,7 +16,14 @@ FTP_CONFIG = {
 
 def read_text(url_or_path: str) -> str:
     if url_or_path.lower().startswith(("http://", "https://")):
-        with urllib.request.urlopen(url_or_path) as r:
+        req = urllib.request.Request(
+            url_or_path,
+            headers={
+                "User-Agent": "Mozilla/5.0 (X11; Linux x86_64)",
+                "Accept": "*/*"
+            }
+        )
+        with urllib.request.urlopen(req, timeout=30) as r:
             return r.read().decode("utf-8", errors="ignore")
     else:
         with open(url_or_path, "r", encoding="utf-8") as f:
